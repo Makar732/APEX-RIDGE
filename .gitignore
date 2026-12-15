@@ -1,0 +1,8 @@
+node_modules/
+.local/
+google_drive/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.tmp/

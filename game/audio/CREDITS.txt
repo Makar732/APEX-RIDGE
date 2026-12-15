@@ -1,0 +1,111 @@
+Apex Ridge · Автомобили и интерфейс — графика проекта. Окружение сочетает процедурную графику и CC0-ресурсы, перечисленные ниже. Three.js r175 и дополнения встроены в HTML.
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Audio / Звук
+engine_idle.ogg — SFX_Car_Engine_Outside_Idle.wav | GiocoSound | CC0 1.0 | https://freesound.org/people/GiocoSound/sounds/401552/
+engine_mid.ogg — Car Engine Contact Recording-Mini Cooper S 2019.wav | TheLittleCrow | CC0 1.0 | https://freesound.org/people/TheLittleCrow/sounds/669618/
+engine_high.ogg — Car Engine Contact Recording-Mini Cooper S 2019.wav | TheLittleCrow | CC0 1.0 | https://freesound.org/people/TheLittleCrow/sounds/669618/
+engine_electric.ogg — Acceleration of an electric car | justVova | CC0 1.0 | https://freesound.org/people/justVova/sounds/761685/
+crash_light.ogg — Mechanical Sounds / lightclunk1.wav | BMacZero | CC0 1.0 | https://opengameart.org/content/mechanical-sounds
+crash_light_2.ogg — Mechanical Sounds / lightclunk2.wav | BMacZero | CC0 1.0 | https://opengameart.org/content/mechanical-sounds
+crash_heavy.ogg — Car Crash (with Glass) | magnuswaker | CC0 1.0 | https://freesound.org/people/magnuswaker/sounds/592388/
+crash_heavy_2.ogg — Car Crash | squareal | CC0 1.0 | https://freesound.org/people/squareal/sounds/237375/
+rail_scrape.ogg — Metal Scraping Against Metal | cb9382 | CC0 1.0 | https://freesound.org/people/cb9382/sounds/877946/
+tire_skid_loop.ogg — Chrysler LHS tire squeal 03 (04-25-2009).wav | audible-edge | CC0 1.0 | https://freesound.org/people/audible-edge/sounds/71738/
+wind_loop.ogg — loop smooth muffled rushing air tone skyline traffic distant wind trees forest.flac | kyles | CC0 1.0 | https://freesound.org/people/kyles/sounds/454072/
+nitro_start.ogg — Air from compressor 100psi | andrewfordham | CC0 1.0 | https://freesound.org/people/andrewfordham/sounds/848819/
+nitro_loop.ogg — air compressor hose | mycompasstv | CC0 1.0 | https://freesound.org/people/mycompasstv/sounds/708043/
+ui_click.ogg — Mechanical Sounds / typewriter.wav | BMacZero | CC0 1.0 | https://opengameart.org/content/mechanical-sounds
+ui_buy.ogg — bell toy cash register ding.flac | kyles | CC0 1.0 | https://freesound.org/people/kyles/sounds/453763/
+countdown_beep.ogg — Race Countdown.wav | aditwayer | CC0 1.0 | https://freesound.org/people/aditwayer/sounds/434795/
+countdown_go.ogg — Race Countdown.wav | aditwayer | CC0 1.0 | https://freesound.org/people/aditwayer/sounds/434795/
+finish.ogg — Victory (short sting) | xkeril | CC0 1.0 | https://freesound.org/people/xkeril/sounds/706753/
+
+pass_air.ogg — ветер над перевалом и птичьи трели | Apex Ridge, оригинальный синтез | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+forest_air.ogg — листва, насекомые, лесные птицы | Apex Ridge, оригинальный синтез | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+city_air.ogg — мелкий дождь и городской поток | Apex Ridge, оригинальный синтез | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+fans.ogg — гул, свист и голоса трибун | Apex Ridge, оригинальный синтез | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+warning.ogg — двойной сигнал о событии | Apex Ridge, оригинальный синтез | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+
+Всплеск воды — процедурный синтез Web Audio, Apex Ridge | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Фоновая музыка (menu/garage, Закатный перевал, Лесное ралли, Ночной город) — оригинальный процедурный синтез Web Audio (src/musicEngine.js), Apex Ridge. Сторонние MP3-файлы с неподтверждёнными правами не используются и не включены в сборку.
+
+APEX RIDGE · LOOK / ОКРУЖЕНИЕ
+Графические материалы ниже: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Poly Haven: https://polyhaven.com/license · ambientCG: https://docs.ambientcg.com/license/
+Цвет, масштаб, яркость и компоновка изменены для игры. Текстуры запечены в WebP, модели растений спроецированы с альфа-масками, камни упрощены, HDR-панорамы тонированы. Обработанные данные: src/lookData.js.
+
+Покрытия и скалы / Textures
+Concrete 034 · Color, Displacement | Lennart Demes · ambientCG | CC0 1.0 | https://ambientcg.com/view?id=Concrete034
+Asphalt 02 | Rob Tuytel · Poly Haven | CC0 1.0 | https://polyhaven.com/a/asphalt_02
+Worn Asphalt | Amal Kumar · Poly Haven | CC0 1.0 | https://polyhaven.com/a/worn_asphalt
+Gravelly Sand | Dario Barresi · Poly Haven | CC0 1.0 | https://polyhaven.com/a/gravelly_sand
+Forest Ground 04 | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/forest_ground_04
+Grass Ground | Charlotte Baglioni · Poly Haven | CC0 1.0 | https://polyhaven.com/a/grass_ground
+Mud Forest | eye-candy.xyz · Poly Haven | CC0 1.0 | https://polyhaven.com/a/mud_forest
+Concrete Pavement 02 | Charlotte Baglioni · Poly Haven | CC0 1.0 | https://polyhaven.com/a/concrete_pavement_02
+Rock Face 03 | Dario Barresi, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/rock_face_03
+Forest Floor | eye-candy.xyz · Poly Haven | CC0 1.0 | https://polyhaven.com/a/forest_floor
+Forest Leaves 02 | Rob Tuytel · Poly Haven | CC0 1.0 | https://polyhaven.com/a/forest_leaves_02
+Forest Leaves 04 | Rob Tuytel · Poly Haven | CC0 1.0 | https://polyhaven.com/a/forest_leaves_04
+
+Геометрия, растительность / Models
+Fir Sapling Medium | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/fir_sapling_medium
+Fir Sapling | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/fir_sapling
+Tree Small 02 | Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/tree_small_02
+Shrub 01 | Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/shrub_01
+Grass Medium 01 | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/grass_medium_01
+Rock 07 | Jenelle van Heerden · Poly Haven | CC0 1.0 | https://polyhaven.com/a/rock_07
+Rock 09 | Jenelle van Heerden · Poly Haven | CC0 1.0 | https://polyhaven.com/a/rock_09
+
+Небо и горы / HDRIs
+Qwantani Sunset (Pure Sky) | Greg Zaal, Jarod Guest · Poly Haven | CC0 1.0 | https://polyhaven.com/a/qwantani_sunset_puresky
+Kloofendal 48d Partly Cloudy (Pure Sky) | Greg Zaal, Jarod Guest · Poly Haven | CC0 1.0 | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+Qwantani Night (Pure Sky) | Greg Zaal, Jarod Guest · Poly Haven | CC0 1.0 | https://polyhaven.com/a/qwantani_night_puresky
+Alps Field | Andreas Mischok · Poly Haven | CC0 1.0 | https://polyhaven.com/a/alps_field
+
+Лесное ралли / Forest Rally · II
+CG Birch Tree Pack — Mantissa_Birch_005.FBX, Birch Bark 2K, Birch Leaf Front 01–03 | Midge “Mantissa” Sinnaeve | CC0 1.0 | https://mantissa.xyz/free.html#birch-trees
+Pine Bark | Dimitrios Savva · Poly Haven | CC0 1.0 | https://polyhaven.com/a/pine_bark
+Pine Tree 01 — twig, alpha, bark | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/pine_tree_01
+Fir Tree 01 — twig, alpha, bark | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/fir_tree_01
+Leaf Scattered Gravel | Dimitrios Savva · Poly Haven | CC0 1.0 | https://polyhaven.com/a/leaf_scattered_gravel
+Gravel Floor 03 | Charlotte Baglioni · Poly Haven | CC0 1.0 | https://polyhaven.com/a/gravel_floor_03
+Rough Wood | Rob Tuytel · Poly Haven | CC0 1.0 | https://polyhaven.com/a/rough_wood
+Берёза: послойная проекция модели и собственная геометрия ствола. Хвоя: ярусы ветвей из текстур веточек и масок. Лесная дорога: смешанные карты гравия и опада.
+
+Лесное ралли / Forest Rally · III
+Fern 02 | Rob Tuytel, Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/fern_02
+Shrub 04 | Rico Cilliers · Poly Haven | CC0 1.0 | https://polyhaven.com/a/shrub_04
+Папоротники: 3D-геометрия и текстура. Кусты: проекция веток с альфа-каналом. Карты света и затемнения рассчитаны для посадок трассы на основе перечисленных выше материалов, а не из изображения-образца.
+
+Apex Ridge — Sunset Pass / Ultra · Additional textures, Poly Haven, CC0 1.0
+https://polyhaven.com/license · https://creativecommons.org/publicdomain/zero/1.0/
+Asphalt 07 — Charlotte Baglioni · https://polyhaven.com/a/asphalt_07
+1K OpenGL normals with fissure relief; diffuse, height, AO and roughness packed into a linear wear map.
+Marble Cliff 03 — Amal Kumar · https://polyhaven.com/a/marble_cliff_03
+1K neutralised cliff albedo with baked AO and OpenGL normals for the rock faces, cuts and boulders.
+Mossy Rock — Rob Tuytel · https://polyhaven.com/a/mossy_rock
+512px diffuse layer blended by surface orientation. These derivatives are embedded as WebP.
+Tree transmission and contact maps baked from the pass plantings using the foliage credited above.
