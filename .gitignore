@@ -11,3 +11,8 @@ vfx-data.json
 *.log
 .DS_Store
 Thumbs.db
+
+# capture intermediates
+_work/browsertest/frames/
+_work/browsertest/frames2/
+_work/shots/*.jpg
