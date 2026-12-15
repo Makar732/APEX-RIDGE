@@ -171,5 +171,13 @@
   3 трассы, финиш, мобильные) + gameplay.gif.
 - `APEX_RIDGE_music_preview.zip` — 4 WAV-превью музыки.
 - SHA-256 всех артефактов — в `SHA256SUMS.txt` и в сообщении.
-- Ветка Git: `arena/f36bd3df-apex-ridge` (все изменения закоммичены).
-- Vercel: деплой из этой ветки (ссылка в сообщении).
+- Ветка Git: `arena/f36bd3df-apex-ridge` (все изменения закоммичены и запушены).
+- Vercel: попытка деплоя выполнена (2 раза: из ветки и из SHA коммита) —
+  обе упали с ошибкой `git_info_fail`. Прямая причина от API Vercel:
+  «Failed to link Makar732/APEX-RIDGE. You need to add a Login Connection
+  to your GitHub account first» — аккаунт Vercel не подключён к GitHub.
+  Это настройка аккаунта; после подключения (Vercel → Settings → Git /
+  Login Connection) деплой делается повторным запуском уже настроенного
+  проекта `apex-ridge-night-build` (команда сборки: `npm ci` →
+  `npm run build` → каталог `game/`). Альтернатива — `vercel deploy` из
+  этой папки через Vercel CLI.
