@@ -1,0 +1,19 @@
+{
+  "name": "browsertest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "gifenc": "^1.0.3",
+    "jpeg-js": "^0.4.4",
+    "node-web-audio-api": "^2.3.0",
+    "puppeteer-core": "^26.1.0"
+  }
+}

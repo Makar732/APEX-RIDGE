@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "python offline.py"},
+  "devDependencies": {"three": "0.175.0", "esbuild": "0.28.2"}
+}
