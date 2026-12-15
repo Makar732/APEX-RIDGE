@@ -50,6 +50,24 @@ warning.ogg — двойной сигнал о событии | Apex Ridge, ор
 
 Всплеск воды — процедурный синтез Web Audio, Apex Ridge | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
 
+МУЗЫКА / MUSIC — реальные треки, предоставленные заказчиком через коллекцию chosic.com.
+Originals are kept unmodified; game/audio/music_*.mp3 are trimmed, loop-crossfaded
+and loudness-normalised working copies produced by _work/audio_tools/process.mjs.
+License note: the tracks are distributed through chosic.com as free-to-use music
+requiring attribution. Per-track license statements live on each track's chosic.com
+page; the pages were not reachable at build time from the build sandbox, so the
+license column below names the source and must be re-checked against each track
+page before any commercial release. If a track is ever confirmed non-free, drop
+its file from game/audio/ — the music system stays silent without it.
+
+music_menu.mp3 — "Hitman" (56-150 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: Главное меню
+music_garage.mp3 — "Dragon Castle" (26-112 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: Гараж
+music_pass.mp3 — "Thunder Unison — Action Dramatic Epic Music" (88-180 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: Закатный перевал
+music_forest.mp3 — "Punch Deck — Brazilian Street Fight" (158-222 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: Лесное ралли
+music_city.mp3 — "Yoitrax — Warrior" (64-124 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: Ночной город
+music_event.mp3 — "Arthur Vyncke — Cherry Metal" (100-180 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: последний круг, события заезда
+music_results.mp3 — "Samurai Sake Showdown" (12-62 s loop) | chosic.com | free-to-use w/ attribution | https://chosic.com/download/ | shown in-game: финиш, колесо удачи, результаты
+
 APEX RIDGE · LOOK / ОКРУЖЕНИЕ
 Графические материалы ниже: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
 Poly Haven: https://polyhaven.com/license · ambientCG: https://docs.ambientcg.com/license/

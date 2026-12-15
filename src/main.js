@@ -41,6 +41,7 @@ function syncGame() {
 import * as T from "three";
 import {vehicle,cars} from './auto.js';
 import {skyMap,thumb} from './sky.js';
+import {createRegionMap} from './regionmap.js';
 import {dispose} from './kit.js';
 import {hangar} from './studio.js';
 let extraUI=()=>{}, selectionDirty=true;
@@ -206,20 +207,21 @@ async function load() {
     beamsMount.clear();drivingLights(beamsMount,selection.index);car.add(model);
     if(selection.studio)loadFleet();
   }
-  // The showroom stages the rest of the fleet around the podium (MEDIUM/HIGH).
+  // The showroom stages the rest of the fleet in side bays (MEDIUM/HIGH).
   function loadFleet(){
     if(parked){dispose(parked);parked=null}
     if(!selection.studio)return;
     const n=[0,3,6][q];
     if(!n||!area)return;
+    const spots=[[-1,-.6],[1,-.6],[-1,-5.6],[1,-5.6],[-1,4.4],[1,4.4]];
     parked=new T.Group();
     for(let k=1;k<=n;k++){
       const idx=(selection.index+k)%cars.length;
       const show=vehicle(idx,selection.colors[idx],true);
       show.model.userData.raise?.(1);finishBody(show.model,true);
-      const a=2*Math.PI*k/(n+1)+.55;
-      show.model.position.set(Math.sin(a)*8.45,.02,Math.cos(a)*8.45);
-      show.model.rotation.y=a+Math.PI;
+      const [sx,z]=spots[(k-1)%spots.length];
+      show.model.position.set(sx*7.9,.02,z);
+      show.model.rotation.y=sx<0?Math.PI/2-.35:-Math.PI/2+.35;
       parked.add(show.model);
     }
     area.add(parked);
@@ -513,7 +515,7 @@ async function load() {
     mode = 1;
     clearInput();
     const rules=format(raceLaps,raceBots,championship);
-    audio.unlock();lastLap=1;heat=new Heat(selection.index,level,competitive,undefined,rules);sim.setup=build(selection.index,profile.tune[selection.index],selection.zone);heat.match(sim.setup,profile.form);field.init(heat);
+    audio.unlock();audio.theme(null);lastLap=1;heat=new Heat(selection.index,level,competitive,undefined,rules);sim.setup=build(selection.index,profile.tune[selection.index],selection.zone);heat.match(sim.setup,profile.form);field.init(heat);
     heat.event=k=>stunt(stage.chain,k,sim.time);
     heat.news=(a,k)=>{
       const lines={wide:[a.id===0?'вылетела!':'на обочине!','ran wide!'],spin:['разворот!','spun out!'],late:['позднее торможение!','braked late!'],slide:['в заносе!','sliding!']};
@@ -555,6 +557,7 @@ async function load() {
   function results(){
     clearTimeout(wheelTimer);
     lastLap=sim.laps;
+    audio.theme('music_results');
 
     const rows=stage.order,pos=rows.findIndex(v=>v.player)+1;
     let title=competitive?(pos===1?tr('Победа!','Victory!'):`${pos} / ${rows.length} · ${tr('Финиш','Finish')}`):tr('Круг пройден','Lap complete');
@@ -1022,19 +1025,20 @@ async function load() {
  function armLoad(){deadline=performance.now()+25000;clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(selectionDirty)recover(Error('Scene load timeout'))},25000)}
  const routeButtons=[...document.querySelectorAll('.routes button')];
  const pictures=[0,1,2].map(thumb);
- const trackCards=$('#trackCards'),trackPicker=$('#trackSelect');
+ const trackPicker=$('#trackSelect');
+ let regionMap=null,browseZone=selection.zone;
  const trackCopy=[
   {eyebrow:['ЗАКАТНЫЙ АЛЬПИЙСКИЙ ПЕРЕВАЛ','SUNSET ALPINE PASS'],type:['ГОРНЫЙ СЕРПАНТИН','MOUNTAIN SWITCHBACKS'],surface:['АСФАЛЬТ · ВЫСОТА','TARMAC · ALTITUDE'],description:['Связки скоростных поворотов, каменные уступы и тёплый свет над хребтом.','Fast linked corners, rocky shoulders and warm light across the ridge.']},
   {eyebrow:['ЛЕСНОЙ МАРШРУТ','WOODLAND STAGE'],type:['ЛЕСНОЕ РАЛЛИ','WOODLAND RALLY'],surface:['ГРУНТ · ГРАВИЙ · ГРЯЗЬ','DIRT · GRAVEL · MUD'],description:['Плотная зелень, рыхлые обочины и мокрые участки, где важен каждый метр.','Dense tree cover, loose shoulders and wet sections where every metre counts.']},
   {eyebrow:['НОЧНОЙ ГОРОДСКОЙ КРУГ','AFTER-DARK CITY LOOP'],type:['ГОРОДСКОЙ НОЧНОЙ ЗАЕЗД','CITY AFTER DARK'],surface:['АСФАЛЬТ · НЕОН','TARMAC · NEON'],description:['Городская петля после заката: стекло, световые линии и быстрые улицы.','A city loop after dark: glass, light trails and fast streets.']}
  ];
- trackCards.innerHTML=trackCopy.map((r,i)=>`<button class="track-card" type="button" data-track="${i}" aria-pressed="false"><span class="track-card-top"><span class="track-card-number">0${i+1} / ${i===0?'PASS':i===1?'RALLY':'CITY'}</span><span class="track-card-type"></span></span><span class="track-card-bottom"><strong class="track-card-name"></strong></span></button>`).join('');
- trackCards.querySelectorAll('.track-card').forEach((card,i)=>{card.style.setProperty('--track-art',`url("${pictures[i]}")`);card.onclick=()=>routeButtons[i].click()});
+
+
  function updateTrackSelector(zone=selection.zone){
   const r=trackCopy[zone],isEn=en;
-  $('#trackEyebrow').textContent=isEn?'ROUTE SELECT  /  03 LOCATIONS':'КАРТА МАРШРУТОВ  /  03 ЛОКАЦИИ';
+  $('#trackEyebrow').textContent=isEn?'REGION MAP  /  03 LOCATIONS':'КАРТА РЕГИОНА  /  03 ЛОКАЦИИ';
   $('#trackSelectTitle').textContent=isEn?'Choose your next run':'Выбери следующий заезд';
-  $('#trackIntro').textContent=isEn?'Three distinct stages. One driver’s seat.':'Три самостоятельные трассы. Выбор за рулём — за тобой.';
+  $('#trackIntro').textContent=isEn?'One region. Three stages. Pick a marker on the map.':'Один регион. Три трассы. Выбери точку прямо на карте.';
   $('#trackOrder').textContent=(isEn?'SELECTED LOCATION  /  ':'ВЫБРАННАЯ ЛОКАЦИЯ  /  ')+`0${zone+1}`;
   $('#trackName').textContent=routeName(zone);$('#trackDescription').textContent=r.description[isEn?1:0];
   $('#trackType').textContent=r.surface[isEn?1:0];
@@ -1042,14 +1046,38 @@ async function load() {
   const rec=profile.career.records[zone+':'+selection.index];
   $('#trackBest').textContent=rec?.time>0?(isEn?'BEST LAP · ':'ЛУЧШИЙ КРУГ · ')+clock(rec.time):'';
   $('#driveTrackLabel').textContent=isEn?'GET IN & DRIVE':'К ЗАЕЗДУ';
-  $('#trackControls').textContent=isEn?'SELECT A STAGE · ESC TO CLOSE':'ВЫБЕРИ ЛОКАЦИЮ · ESC — ЗАКРЫТЬ';
-  $('#showRoutes b').textContent=isEn?'OPEN ROUTE MAP':'ОТКРЫТЬ КАРТУ ТРАСС';
-  trackCards.querySelectorAll('.track-card').forEach((card,i)=>{card.setAttribute('aria-pressed',String(i===zone));card.querySelector('.track-card-type').textContent=trackCopy[i].eyebrow[isEn?1:0];card.querySelector('.track-card-name').textContent=routeName(i)});
+  $('#trackControls').textContent=isEn?'PICK A MARKER · ESC TO CLOSE':'ВЫБЕРИ ТОЧКУ · ESC — ЗАКРЫТЬ';
+  $('#showRoutes b').textContent=isEn?'MAP':'КАРТА';
+  $('#trackArt').style.backgroundImage=`url("${pictures[zone]}")`;
+  document.querySelectorAll('.map-pin').forEach((pin,i)=>{
+   pin.classList.toggle('on',i===zone);
+   pin.setAttribute('aria-pressed',String(i===zone));
+   pin.querySelector('span').textContent=routeName(i);
+  });
  }
- function openTrackPicker(){if(ride||!ready)return;updateTrackSelector();trackPicker.hidden=false;$('#closeTracks').focus({preventScroll:true})}
+ function openTrackPicker(){
+  if(ride||!ready)return;
+  trackPicker.hidden=false;
+  if(!regionMap){
+   regionMap=createRegionMap($('#mapCanvas'),i=>{browseZone=i;updateTrackSelector(i)});
+   document.querySelectorAll('.map-pin').forEach((pin,i)=>{pin.onclick=()=>regionMap.select(i)});
+  }
+  browseZone=selection.zone;
+  updateTrackSelector(browseZone);
+  regionMap.select(browseZone,false);
+  $('#closeTracks').focus({preventScroll:true});
+ }
  function closeTrackPicker(){trackPicker.hidden=true;const opener=$('#showRoutes');if(opener.getClientRects().length)opener.focus({preventScroll:true})}
  $('#showRoutes').onclick=openTrackPicker;$('#closeTracks').onclick=closeTrackPicker;
- $('#driveTrack').onclick=()=>{closeTrackPicker();$('#play').click()};
+ $('#driveTrack').onclick=()=>{
+  closeTrackPicker();
+  if(browseZone!==selection.zone){
+   routeButtons[browseZone].click();
+   let tries=0;
+   const go=()=>{if(!selectionDirty&&!rebuilding&&ready)$('#play').click();else if(tries++<140)setTimeout(go,250)};
+   setTimeout(go,250);
+  }else $('#play').click();
+ };
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!trackPicker.hidden){e.preventDefault();closeTrackPicker()}});
  // Reduce every click immediately, preserving order even within one frame.
  // The frame loop coalesces the expensive builds, not the input events.
@@ -1127,7 +1155,7 @@ async function load() {
         if (s >= route.length) stop();
         redraw = true;
       }
-      audio.tick(manual?sim:null,!paused,music,competitive&&lastLap===sim.laps,selection.zone,selection.studio,selection.index,keys.has('KeyW')||keys.has('ArrowUp')||[...touches.values()].includes('gas'),heat?.contacts);
+      audio.tick(manual?sim:null,!paused,music,stage.finish>0||(manual&&sim&&1+Math.floor(max(0,sim.z)/route.length)>=sim.laps),selection.zone,selection.studio,selection.index,keys.has('KeyW')||keys.has('ArrowUp')||[...touches.values()].includes('gas'),heat?.contacts);
       if(!ride&&!paused&&!selection.studio&&!dialog.open&&t-scenicFrame>65){scenicFrame=t;redraw=true}
       if(redraw)draw();
       if(fpsOn)statsMeter.sample(t,true,paused,renderer.info.render);

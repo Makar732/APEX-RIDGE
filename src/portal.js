@@ -44,8 +44,9 @@ export function portal(root,path){
   for(const [d0,e0,d1,e1,m] of [[0,0,.92,0,rim],[.92,0,1.02,.12,rim],[1.02,.12,1.02,.21,dark],[1.02,.21,1.04,.254,amber],[1.04,.254,1.04,.35,dark],[1.04,.35,1.04,1.29,rim],[1.04,1.29,.84,1.42,rim],[.84,1.42,-.45,1.42,dark]]){
    sheet(last,1,m,(u,v,i)=>{const [w,h]=data(i,v?e1:e0);return [s+dir*(v?d1:d0),w,h,arc[i]*.38,(v?d1+e1:d0+e0)*.38,.8+.14*v]});
   }
-  for(let i=0;i<last;i++){
-   const tone=.79+.29*r();sheet(1,1,rim,(u,v)=>{const p=data(i,.36+.91*v),q=data(i+1,.36+.91*v),t=.016+.968*u;
+  for(let i=0;i<last;i+=Math.max(1,Math.round(last/11))){
+   const i2=Math.min(last,i+Math.max(1,Math.round(last/11))),tone=.79+.29*r();
+   sheet(1,1,rim,(u,v)=>{const p=data(i,.36+.91*v),q=data(i2,.36+.91*v),t=.045+.91*u;
     const w=p[0]+t*(q[0]-p[0]),h=p[1]+t*(q[1]-p[1]);return [s+dir*1.065,w,h,w*.33,h*.33,tone*(.83+.17*v)]});
   }
  }
@@ -53,7 +54,7 @@ export function portal(root,path){
  // faces and above the bore keep the skyline watertight even at oblique angles.
  const N=68;
  function rockPoint(t,s){const p=PI*t,x=-cos(p),y=sin(p),f=noise(x*3,s*.043),z=noise(15*x,s*.23),g=noise(x*33,s*.42);
-  const w=x*(16.8+3.4*f+1.5*z),h=-4.5+y*(17.7+4.6*f+1.7*z+.73*g+2.24*x);return [w,h]}
+  const w=x*(16.8+4.6*f+2.1*z+2.6*Math.sin(p*2+1.2)),h=-4.5+y*(17.7+6.1*f+2.3*z+.9*g+2.24*x);return [w,h]}
  function tint(w,h,s){const m=noise(w*.41+h*.02,s*.23+h*.32),f=.66+.38*noise(w*.24,s*.21+h*.55)+.19*m;return [f*(1-.31*m),f*(.94-.07*m),f*(.88-.22*m)]}
  sheet(N,45,rock,(u,v)=>{const s=a+(b-a)*v,[w,h]=rockPoint(u,s);return [s,w,h,u*8.7,s*.133,tint(w,h,s)]},true);
  for(const [s,dir] of [[a,-1],[b,1]]){
@@ -62,7 +63,7 @@ export function portal(root,path){
    const k=u*last,i=min(last-1,Math.floor(k)),l=k-i,p=data(i,1.34),q=data(i+1,1.34),[W,H]=rockPoint(u,s);
    const w=(p[0]+(q[0]-p[0])*l)*(1-v)+W*v,h=(p[1]+(q[1]-p[1])*l)*(1-v)+H*v;
    const f=noise(w*.32,(h-w*.17)*1.48),block=noise(w*.38,h*.27),strata=noise(w*.61,(h-w*.16)*4.6);
-   const relief=(.24+1.73*block+1.25*f+.57*strata)*sin(PI*v);
+   const relief=(.24+2.35*block+1.45*f+.34*strata)*sin(PI*v);
    return [s+dir*(.3*(1-v)+relief),w,h,w*.105,(h-w*.19)*.32,tint(w,h,s+f)];
   },dir<0);
  }

@@ -1,11 +1,14 @@
 import { delta, width } from "./routes.js";
 import { files as F } from "./audioFiles.js";
-import { musicSynth } from "./music.js";
 const min = Math.min,
   max = Math.max,
   abs = Math.abs,
   unit = (x) => min(1, max(0, x));
 const songs = ["music_menu", "music_pass", "music_forest", "music_city"];
+// Real tracks only: user-supplied recordings live in audio/*.mp3. Event beds
+// cover race moments (final lap / finish) and the results screen.
+const eventTheme = "music_event", resultsTheme = "music_results";
+const musicIds = [...songs, eventTheme, resultsTheme];
 const engines = ["engine_idle", "engine_mid", "engine_high", "engine_electric"];
 const beds=["pass_air","forest_air","city_air","fans"];
 const loops = [...beds,
@@ -29,7 +32,7 @@ export const levels = ["master", "effects", "musicVolume","ambient"];
 async function read(id,c){
   const name=F[id];if(!name)return null;
   const buf=await readFile(id,c,name);
-  if(buf||!songs.includes(id)||!name.endsWith('.ogg'))return buf;
+  if(buf||!musicIds.includes(id)||!name.endsWith('.ogg'))return buf;
   return readFile(id,c,name.slice(0,-4)+'.mp3');
 }
 async function readFile(id,c,name) {
@@ -57,7 +60,7 @@ async function readFile(id,c,name) {
               cancel.abort();
               resolve(null);
             },
-            songs.includes(id) ? F.musicTimeout : F.timeout,
+            musicIds.includes(id) ? F.musicTimeout : F.timeout,
           )),
       ),
     ]);
@@ -92,7 +95,7 @@ export function sound(opts = {}) {
     bus,
     master,
     musicBus,ambience,
-    synth,
+    forcedTheme = null,
     stands,
     hiss,
     cheer = 0,
@@ -156,12 +159,12 @@ export function sound(opts = {}) {
     read(id, c)
       .then((buf) => {
         if (!buf || !buf.duration) return;
-        if (loops.includes(id) || songs.includes(id)) {
+        if (loops.includes(id) || musicIds.includes(id)) {
           const src = c.createBufferSource();
           src.loopStart = seam(buf);
           src.buffer = buf;
           src.loop = true;
-          stream(id, src, songs.includes(id) ? musicBus : beds.includes(id)?ambience:bus);
+          stream(id, src, musicIds.includes(id) ? musicBus : beds.includes(id)?ambience:bus);
         } else samples.set(id, buf);
       })
       .catch(() => {});
@@ -174,7 +177,6 @@ export function sound(opts = {}) {
         master = gain(c.destination);
         bus = gain(master);ambience=gain(master);
         musicBus = gain(master);
-        synth = musicSynth(musicBus);
         volume();
         hiss = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
         const a = hiss.getChannelData(0);
@@ -382,21 +384,13 @@ export function sound(opts = {}) {
       const near=drive?unit(1-Math.min(abs(delta(sim.z-15)),abs(delta(sim.z-37)))/61):0;
       ramp(track.node.gain,i===3?near*.84+roar*.23:zone===i&&!garage?(drive?.41:.33):0,i===3?.085:.29);
     }
-    const track = songs[drive ? zone + 1 : 0],
+    const track = forcedTheme || (final ? eventTheme : songs[drive ? zone + 1 : 0]),
       amount = music ? (garage ? 0.3 : drive ? 0.68 : 0.55) : 0;
     if (amount && level("musicVolume") > 0) ensure(track);
-    for (let k of songs)
+    for (let k of musicIds)
       if (layers.has(k))
         ramp(layers.get(k).node.gain, k === track ? amount : 0, F.fade / 3);
-    // The procedural score fills the music bus when the player supplies no track file.
-    if (synth) {
-      const fileMusic = layers.has(track);
-      synth.fade(fileMusic || !amount ? 0 : amount);
-      if (amount && !fileMusic) {
-        synth.theme(track);
-        synth.intensity(drive ? unit(speed / 44) : garage ? 0.16 : 0.3);
-      }
-    }
   }
-  return { unlock, mute, cue, splash, impact, tick, volume };
+  return { unlock, mute, cue, splash, impact, tick, volume,
+    theme(id) { forcedTheme = id && musicIds.includes(id) ? id : null; } };
 }

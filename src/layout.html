@@ -783,6 +783,22 @@ header .row button svg{width:22px;height:22px;flex-shrink:0}#auto svg{width:30px
       @keyframes track-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
       .track-select-head,.track-select-foot,.track-select-hint{width:min(1380px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
       .track-eyebrow{color:#ff8652;font:800 11px Arial;letter-spacing:.22em;text-transform:uppercase}#trackSelectTitle{margin:8px 0 5px;font-size:clamp(30px,4vw,60px);line-height:.98;letter-spacing:-.065em;text-transform:uppercase}#trackIntro{margin:0;color:#c3cad1;font-size:clamp(12px,1.1vw,15px)}
+      #mapWrap{position:relative;flex:1 1 auto;min-height:min(58vh,540px);border-radius:14px;overflow:hidden;border:1px solid #ffffff14;background:#0d1119;box-shadow:inset 0 0 90px #00000066}
+      #mapCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;clip-path:inset(0 round 14px)}#mapCanvas:active{cursor:grabbing}
+      .map-pin{position:absolute;transform:translate(-50%,-100%);width:44px;height:56px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 6px 14px #000a)}
+      .map-pin i{position:absolute;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:linear-gradient(140deg,#ff8b4d,#fa4d22);border:2px solid #ffd9c2}
+      .map-pin b{position:relative;z-index:1;color:#fff;font:900 11px Arial;text-shadow:0 2px 6px #000c;margin-bottom:6px}
+      .map-pin span{color:#ffd9c2;font:800 10px Arial;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 8px #000}
+      .map-pin.on i{background:linear-gradient(140deg,#ffe2b0,#ff7b37);transform:rotate(-45deg) scale(1.18)}
+      .map-pin:hover i{transform:rotate(-45deg) scale(1.12)}
+      .map-compass{position:absolute;left:14px;bottom:12px;color:#ffffff70;font:800 9px Arial;letter-spacing:.22em;pointer-events:none}
+      .track-detail{display:flex;gap:16px;align-items:stretch}
+      #trackArt{flex:0 0 168px;min-height:86px;border-radius:10px;background:#222 center/cover no-repeat;border:1px solid #ffffff1a}
+      .track-detail-copy{min-width:0}
+      #routes .routes{display:none}
+      #showRoutes{width:100%!important;height:56px!important;justify-content:center!important;gap:14px!important;background:linear-gradient(100deg,#ff7b37,#fa4d22)!important;border:0!important;font:900 15px Arial!important;letter-spacing:.12em!important;box-shadow:0 10px 30px #ff5a2840!important}
+      #showRoutes span,#showRoutes i{color:#fff!important;font-size:21px!important}
+      #showRoutes b{font-size:15px!important;color:#fff!important}
       .track-close{flex:0 0 auto;width:46px;height:46px;border-radius:50%;font-size:26px;background:#ffffff0c;border-color:#ffffff35}.track-close:hover{background:#ff5b20}
       .track-grid{width:min(1380px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
       .track-card{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(170px,31vh,330px);width:auto;height:auto;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:clamp(13px,1.8vw,25px);border:1px solid #ffffff28;border-radius:14px;text-align:left;background-image:linear-gradient(180deg,#080d1766,transparent 30%,#050810eb),var(--track-art);background-size:cover;background-position:center;box-shadow:0 16px 45px #0004;transition:transform .22s,border-color .22s,box-shadow .22s}
@@ -858,9 +874,15 @@ header .row button svg{width:22px;height:22px;flex-shrink:0}#auto svg{width:30px
     <div><div class="track-eyebrow" id="trackEyebrow"></div><h2 id="trackSelectTitle"></h2><p id="trackIntro"></p></div>
     <button id="closeTracks" class="track-close" type="button" aria-label="Закрыть карту">×</button>
   </div>
-  <div id="trackCards" class="track-grid"></div>
+  <div id="mapWrap">
+    <canvas id="mapCanvas"></canvas>
+    <button class="map-pin" data-zone="0" type="button"><i></i><b>01</b><span></span></button>
+    <button class="map-pin" data-zone="1" type="button"><i></i><b>02</b><span></span></button>
+    <button class="map-pin" data-zone="2" type="button"><i></i><b>03</b><span></span></button>
+    <div class="map-compass">APEX RIDGE · REGION</div>
+  </div>
   <div class="track-select-foot">
-    <div class="track-detail"><span id="trackOrder"></span><h3 id="trackName"></h3><p id="trackDescription"></p><div class="track-facts"><span id="trackType"></span><span id="trackDistance"></span><span id="trackBest"></span></div></div>
+    <div class="track-detail"><div id="trackArt"></div><div class="track-detail-copy"><span id="trackOrder"></span><h3 id="trackName"></h3><p id="trackDescription"></p><div class="track-facts"><span id="trackType"></span><span id="trackDistance"></span><span id="trackBest"></span></div></div></div>
     <button id="driveTrack" type="button"><span id="driveTrackLabel"></span><b>↗</b></button>
   </div>
   <div class="track-select-hint"><span>APEX RIDGE</span><span id="trackControls"></span></div>

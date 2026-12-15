@@ -7,5 +7,5 @@ export const files=globalThis.RIDGE_AUDIO||{
  crash_light:'crash_light.ogg', crash_heavy:'crash_heavy.ogg', crash_light_2:'crash_light_2.ogg', crash_heavy_2:'crash_heavy_2.ogg', rail_scrape:'rail_scrape.ogg', tire_skid_loop:'tire_skid_loop.ogg',
  nitro_start:'nitro_start.ogg', nitro_loop:'nitro_loop.ogg', wind_loop:'wind_loop.ogg', boost_pad:null,
  ui_click:'ui_click.ogg', ui_buy:'ui_buy.ogg', finish:'finish.ogg', countdown_beep:'countdown_beep.ogg', countdown_go:'countdown_go.ogg',
- music_menu:'music_menu.ogg', music_pass:'music_pass.ogg', music_forest:'music_forest.ogg', music_city:'music_city.ogg', credits:'CREDITS.txt'
+ music_menu:'music_menu.mp3', music_pass:'music_pass.mp3', music_forest:'music_forest.mp3', music_city:'music_city.mp3', music_event:'music_event.mp3', music_results:'music_results.mp3', credits:'CREDITS.txt'
 };
