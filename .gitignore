@@ -1,0 +1,14 @@
+node_modules/
+release/
+.vercel/
+__pycache__/
+*.py[cod]
+camera-data.json
+feel-data.json
+fleet-data.json
+clearance-data.json
+contact-data.json
+vfx-data.json
+*.log
+.DS_Store
+Thumbs.db
